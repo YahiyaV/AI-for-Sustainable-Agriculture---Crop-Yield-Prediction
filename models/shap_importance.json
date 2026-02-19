@@ -1,0 +1,222 @@
+[
+  {
+    "feature": "Days to Harvest",
+    "raw_feature": "Days_to_Harvest",
+    "importance": 1.3724
+  },
+  {
+    "feature": "Rainfall (mm)",
+    "raw_feature": "Rainfall_mm",
+    "importance": 1.1782
+  },
+  {
+    "feature": "Sowing Day of Year",
+    "raw_feature": "Sowing_DOY",
+    "importance": 0.7002
+  },
+  {
+    "feature": "Temp x Rainfall",
+    "raw_feature": "Temp_Rain_Interaction",
+    "importance": 0.6566
+  },
+  {
+    "feature": "Crop (target enc)",
+    "raw_feature": "Crop_target_enc",
+    "importance": 0.248
+  },
+  {
+    "feature": "Drought Index",
+    "raw_feature": "Drought_Index",
+    "importance": 0.2468
+  },
+  {
+    "feature": "Fertilizer Used",
+    "raw_feature": "Fertilizer_Used",
+    "importance": 0.2025
+  },
+  {
+    "feature": "Water Balance",
+    "raw_feature": "Water_Balance",
+    "importance": 0.1956
+  },
+  {
+    "feature": "Crop",
+    "raw_feature": "Crop_encoded",
+    "importance": 0.1449
+  },
+  {
+    "feature": "Phosphorus (kg/ha)",
+    "raw_feature": "Phosphorus_kg_ha",
+    "importance": 0.1239
+  },
+  {
+    "feature": "Temperature (C)",
+    "raw_feature": "Temperature_C",
+    "importance": 0.1203
+  },
+  {
+    "feature": "Growing Degree Days",
+    "raw_feature": "GDD",
+    "importance": 0.1079
+  },
+  {
+    "feature": "Wind x Rainfall",
+    "raw_feature": "Wind_Rain_Interaction",
+    "importance": 0.0941
+  },
+  {
+    "feature": "Year",
+    "raw_feature": "Year",
+    "importance": 0.0884
+  },
+  {
+    "feature": "Crop Rotation",
+    "raw_feature": "Crop_Rotation",
+    "importance": 0.0863
+  },
+  {
+    "feature": "Soil Moisture (%)",
+    "raw_feature": "Soil_Moisture_pct",
+    "importance": 0.0705
+  },
+  {
+    "feature": "Temperature Anomaly",
+    "raw_feature": "Temp_Anomaly",
+    "importance": 0.0627
+  },
+  {
+    "feature": "Solar Radiation",
+    "raw_feature": "Solar_Radiation_Wm2",
+    "importance": 0.0614
+  },
+  {
+    "feature": "Irrigation Used",
+    "raw_feature": "Irrigation_Used",
+    "importance": 0.0491
+  },
+  {
+    "feature": "Nitrogen (kg/ha)",
+    "raw_feature": "Nitrogen_kg_ha",
+    "importance": 0.0489
+  },
+  {
+    "feature": "Potassium (kg/ha)",
+    "raw_feature": "Potassium_kg_ha",
+    "importance": 0.0415
+  },
+  {
+    "feature": "NPK Balance",
+    "raw_feature": "NPK_Balance",
+    "importance": 0.0363
+  },
+  {
+    "feature": "Moisture Index",
+    "raw_feature": "Moisture_Index",
+    "importance": 0.0304
+  },
+  {
+    "feature": "Growth Stage",
+    "raw_feature": "Growth_Stage",
+    "importance": 0.0255
+  },
+  {
+    "feature": "Soil pH",
+    "raw_feature": "Soil_pH",
+    "importance": 0.0232
+  },
+  {
+    "feature": "Groundwater Depth (m)",
+    "raw_feature": "Groundwater_Depth_m",
+    "importance": 0.0184
+  },
+  {
+    "feature": "Pest Pressure",
+    "raw_feature": "Pest_Pressure_Index",
+    "importance": 0.0158
+  },
+  {
+    "feature": "Rainfall (prev month)",
+    "raw_feature": "Rainfall_Lag1",
+    "importance": 0.0151
+  },
+  {
+    "feature": "Region (target enc)",
+    "raw_feature": "Region_target_enc",
+    "importance": 0.0139
+  },
+  {
+    "feature": "Temp (prev month)",
+    "raw_feature": "Temp_Lag1",
+    "importance": 0.0132
+  },
+  {
+    "feature": "Wind Speed (m/s)",
+    "raw_feature": "Wind_Speed_ms",
+    "importance": 0.0124
+  },
+  {
+    "feature": "Rainfall (2 months ago)",
+    "raw_feature": "Rainfall_Lag2",
+    "importance": 0.0114
+  },
+  {
+    "feature": "Humidity (%)",
+    "raw_feature": "Humidity_pct",
+    "importance": 0.0107
+  },
+  {
+    "feature": "Evapotranspiration (mm)",
+    "raw_feature": "Evapotranspiration_mm",
+    "importance": 0.0102
+  },
+  {
+    "feature": "Heat Stress",
+    "raw_feature": "Heat_Stress",
+    "importance": 0.0073
+  },
+  {
+    "feature": "Soil Type (target enc)",
+    "raw_feature": "Soil_Type_target_enc",
+    "importance": 0.0059
+  },
+  {
+    "feature": "Organic Matter (%)",
+    "raw_feature": "Organic_Matter_pct",
+    "importance": 0.0046
+  },
+  {
+    "feature": "Month",
+    "raw_feature": "Month",
+    "importance": 0.0046
+  },
+  {
+    "feature": "Elevation (m)",
+    "raw_feature": "Elevation_m",
+    "importance": 0.0038
+  },
+  {
+    "feature": "Soil Type",
+    "raw_feature": "Soil_Type_encoded",
+    "importance": 0.0034
+  },
+  {
+    "feature": "Region",
+    "raw_feature": "Region_encoded",
+    "importance": 0.0025
+  },
+  {
+    "feature": "Season (target enc)",
+    "raw_feature": "Season_target_enc",
+    "importance": 0.0023
+  },
+  {
+    "feature": "Previous Season Yield",
+    "raw_feature": "Prev_Season_Yield",
+    "importance": 0.0018
+  },
+  {
+    "feature": "Season",
+    "raw_feature": "Season_encoded",
+    "importance": 0.0007
+  }
+]

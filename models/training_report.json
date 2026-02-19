@@ -1,0 +1,163 @@
+{
+  "dataset": {
+    "total_samples": 9250,
+    "train_samples": 7400,
+    "val_samples": 1110,
+    "test_samples": 740,
+    "features": 44,
+    "crops": [
+      "Cotton",
+      "Maize",
+      "Rice",
+      "Soybean",
+      "Sugarcane",
+      "Wheat"
+    ],
+    "regions": [
+      "Andhra Pradesh",
+      "Gujarat",
+      "Karnataka",
+      "Madhya Pradesh",
+      "Maharashtra",
+      "Punjab",
+      "Rajasthan",
+      "Tamil Nadu",
+      "Uttar Pradesh",
+      "West Bengal"
+    ],
+    "year_range": "2000-2024",
+    "feature_names": [
+      "Year",
+      "Month",
+      "Temperature_C",
+      "Rainfall_mm",
+      "Humidity_pct",
+      "Solar_Radiation_Wm2",
+      "Wind_Speed_ms",
+      "Evapotranspiration_mm",
+      "Soil_Moisture_pct",
+      "Soil_pH",
+      "Organic_Matter_pct",
+      "Nitrogen_kg_ha",
+      "Phosphorus_kg_ha",
+      "Potassium_kg_ha",
+      "Fertilizer_Used",
+      "Irrigation_Used",
+      "Crop_Rotation",
+      "Days_to_Harvest",
+      "Sowing_DOY",
+      "Elevation_m",
+      "Groundwater_Depth_m",
+      "Pest_Pressure_Index",
+      "GDD",
+      "Growth_Stage",
+      "Rainfall_Lag1",
+      "Rainfall_Lag2",
+      "Temp_Lag1",
+      "Temp_Anomaly",
+      "Prev_Season_Yield",
+      "Region_encoded",
+      "Crop_encoded",
+      "Season_encoded",
+      "Soil_Type_encoded",
+      "Region_target_enc",
+      "Crop_target_enc",
+      "Season_target_enc",
+      "Soil_Type_target_enc",
+      "Temp_Rain_Interaction",
+      "NPK_Balance",
+      "Heat_Stress",
+      "Moisture_Index",
+      "Water_Balance",
+      "Drought_Index",
+      "Wind_Rain_Interaction"
+    ]
+  },
+  "ensemble_metrics": {
+    "mae": 0.1789,
+    "rmse": 0.5476,
+    "r2": 0.9896,
+    "mape": 18.3485
+  },
+  "xgboost_metrics": {
+    "mae": 0.2043,
+    "rmse": 0.64,
+    "r2": 0.9858,
+    "mape": 17.3071
+  },
+  "lightgbm_metrics": {
+    "mae": 0.2218,
+    "rmse": 0.7536,
+    "r2": 0.9803,
+    "mape": 14.6142
+  },
+  "randomforest_metrics": {
+    "mae": 0.3401,
+    "rmse": 1.1245,
+    "r2": 0.9562,
+    "mape": 20.1835
+  },
+  "pytorch_metrics": {
+    "mae": 0.2063,
+    "rmse": 0.5217,
+    "r2": 0.9906,
+    "mape": 25.978
+  },
+  "meta_weights": {
+    "xgboost": 1.2608,
+    "lightgbm": 0.1751,
+    "randomforest": -0.4076
+  },
+  "shap_top_features": [
+    {
+      "feature": "Days to Harvest",
+      "raw_feature": "Days_to_Harvest",
+      "importance": 1.3724
+    },
+    {
+      "feature": "Rainfall (mm)",
+      "raw_feature": "Rainfall_mm",
+      "importance": 1.1782
+    },
+    {
+      "feature": "Sowing Day of Year",
+      "raw_feature": "Sowing_DOY",
+      "importance": 0.7002
+    },
+    {
+      "feature": "Temp x Rainfall",
+      "raw_feature": "Temp_Rain_Interaction",
+      "importance": 0.6566
+    },
+    {
+      "feature": "Crop (target enc)",
+      "raw_feature": "Crop_target_enc",
+      "importance": 0.248
+    },
+    {
+      "feature": "Drought Index",
+      "raw_feature": "Drought_Index",
+      "importance": 0.2468
+    },
+    {
+      "feature": "Fertilizer Used",
+      "raw_feature": "Fertilizer_Used",
+      "importance": 0.2025
+    },
+    {
+      "feature": "Water Balance",
+      "raw_feature": "Water_Balance",
+      "importance": 0.1956
+    },
+    {
+      "feature": "Crop",
+      "raw_feature": "Crop_encoded",
+      "importance": 0.1449
+    },
+    {
+      "feature": "Phosphorus (kg/ha)",
+      "raw_feature": "Phosphorus_kg_ha",
+      "importance": 0.1239
+    }
+  ]
+}
