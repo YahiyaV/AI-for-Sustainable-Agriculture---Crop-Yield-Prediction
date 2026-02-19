@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropVision AI — Sustainable Agriculture Dashboard</title>
+    <meta name="description"
+        content="AI-powered crop yield prediction with climate scenarios, SHAP explainability, and profit forecasting for sustainable Indian agriculture.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ─── Header ───────────────────────────────────────────────────── -->
+    <header class="app-header">
+        <div class="header-left">
+            <div class="logo-icon">&#127805;</div>
+            <div>
+                <h1>CropVision <span class="ai-badge">AI</span></h1>
+                <p class="header-sub">Sustainable Agriculture Intelligence</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <span class="status-badge" id="modelBadge"><span class="badge-dot"></span>Loading...</span>
+            <span class="status-badge blue" id="dataBadge"><span class="badge-dot blue"></span>...</span>
+        </div>
+    </header>
+
+    <!-- ─── Main Grid ────────────────────────────────────────────────── -->
+    <main class="dashboard-grid">
+
+        <!-- ═══ LEFT: Controls ═══ -->
+        <aside class="panel controls-panel">
+            <h2 class="panel-title"><span class="icon">&#9881;</span> Controls</h2>
+
+            <!-- Crop & Region -->
+            <div class="control-group">
+                <label>Crop</label>
+                <select id="cropSelect" class="select-input">
+                    <option value="Rice">Rice</option>
+                    <option value="Wheat">Wheat</option>
+                    <option value="Maize">Maize</option>
+                    <option value="Soybean">Soybean</option>
+                    <option value="Cotton">Cotton</option>
+                    <option value="Sugarcane">Sugarcane</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Region</label>
+                <select id="regionSelect" class="select-input">
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                    <option value="West Bengal">West Bengal</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                </select>
+            </div>
+
+            <!-- Model Selector -->
+            <div class="control-group">
+                <label><span class="icon">&#129504;</span> Model</label>
+                <select id="modelSelect" class="select-input model-select">
+                    <option value="ensemble">Stacking Ensemble</option>
+                    <option value="pytorch">PyTorch DNN</option>
+                    <option value="xgboost">XGBoost</option>
+                    <option value="lightgbm">LightGBM</option>
+                    <option value="randomforest">Random Forest</option>
+                </select>
+                <div class="model-r2-badge" id="modelR2Badge"></div>
+            </div>
+            <!-- Climate Sliders -->
+            <div class="control-group slider-group">
+                <label>Temperature Change</label>
+                <input type="range" id="tempSlider" min="-3" max="5" step="0.1" value="0" class="slider temp-slider">
+                <div class="slider-labels">
+                    <span>-3&deg;C</span>
+                    <span class="slider-val" id="tempValue">0.0&deg;C</span>
+                    <span>+5&deg;C</span>
+                </div>
+            </div>
+            <div class="control-group slider-group">
+                <label>Rainfall Change</label>
+                <input type="range" id="rainSlider" min="-50" max="50" step="1" value="0" class="slider rain-slider">
+                <div class="slider-labels">
+                    <span>-50%</span>
+                    <span class="slider-val" id="rainValue">0%</span>
+                    <span>+50%</span>
+                </div>
+            </div>
+
+            <!-- Quick Scenarios -->
+            <div class="control-group">
+                <label>Quick Scenarios</label>
+                <div class="chip-grid">
+                    <button class="chip" onclick="setScenario(1.5, 0)">+1.5&deg;C</button>
+                    <button class="chip warn" onclick="setScenario(2, 0)">+2&deg;C</button>
+                    <button class="chip danger" onclick="setScenario(3, -25)">Worst</button>
+                    <button class="chip good" onclick="setScenario(0, 0)">Baseline</button>
+                    <button class="chip" onclick="setScenario(1, -30)">Drought</button>
+                    <button class="chip" onclick="setScenario(0, 40)">Heavy Rain</button>
+                </div>
+            </div>
+
+            <!-- Toggles -->
+            <div class="control-group toggle-group">
+                <div class="toggle-row">
+                    <span>Fertilizer</span>
+                    <label class="switch"><input type="checkbox" id="fertilizerToggle" checked><span
+                            class="switch-slider"></span></label>
+                </div>
+                <div class="toggle-row">
+                    <span>Irrigation</span>
+                    <label class="switch"><input type="checkbox" id="irrigationToggle" checked><span
+                            class="switch-slider"></span></label>
+                </div>
+            </div>
+
+            <!-- Region Profile -->
+            <div class="glass-card region-card">
+                <h3>Region Profile</h3>
+                <div class="profile-grid">
+                    <div><span class="profile-label">Avg Temp</span><span class="profile-val" id="regionTemp">--</span>
+                    </div>
+                    <div><span class="profile-label">Rainfall</span><span class="profile-val" id="regionRain">--</span>
+                    </div>
+                    <div><span class="profile-label">Soil</span><span class="profile-val" id="regionSoil">--</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ═══ CENTER: Main Content ═══ -->
+        <section class="panel center-panel">
+            <!-- Yield Display -->
+            <div class="yield-hero glass-card">
+                <div class="yield-header">
+                    <span class="yield-label">Predicted Yield</span>
+                    <div class="confidence-badge" id="confidenceBadge">±0.00</div>
+                </div>
+                <div class="yield-number-row">
+                    <span class="yield-number" id="yieldNumber">0.00</span>
+                    <span class="yield-unit">tons/ha</span>
+                </div>
+                <div class="yield-bar-container">
+                    <div class="yield-bar" id="yieldBar"></div>
+                </div>
+                <div class="yield-meta" id="yieldMeta">Select a crop and region</div>
+                <div class="yield-comparison">
+                    <div class="comp-item">
+                        <span class="comp-label">Baseline</span>
+                        <span class="comp-value" id="baselineYield">--</span>
+                    </div>
+                    <div class="comp-item">
+                        <span class="comp-label">Impact</span>
+                        <span class="comp-value impact" id="impactValue">--</span>
+                    </div>
+                    <div class="comp-item">
+                        <span class="comp-label">Confidence</span>
+                        <span class="comp-value" id="confidenceRange">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="scenarios">Scenarios</button>
+                <button class="tab-btn" data-tab="forecast">5-Year Forecast</button>
+                <button class="tab-btn" data-tab="heatmap">Regional Map</button>
+                <button class="tab-btn" data-tab="profit">Profit Calculator</button>
+            </div>
+
+            <!-- Tab: Scenarios -->
+            <div class="tab-content active" id="tab-scenarios">
+                <div class="chart-card glass-card">
+                    <h3>Climate Scenario Comparison</h3>
+                    <div class="chart-wrapper"><canvas id="scenarioChart"></canvas></div>
+                </div>
+                <div class="scenario-table glass-card" id="scenarioTable"></div>
+            </div>
+
+            <!-- Tab: 5-Year Forecast -->
+            <div class="tab-content" id="tab-forecast">
+                <div class="chart-card glass-card">
+                    <h3>5-Year Yield Forecast</h3>
+                    <div class="chart-wrapper"><canvas id="forecastChart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- Tab: Regional Map -->
+            <div class="tab-content" id="tab-heatmap">
+                <div class="glass-card">
+                    <h3>Regional Yield Comparison</h3>
+                    <div class="heatmap-grid" id="heatmapGrid"></div>
+                </div>
+            </div>
+
+            <!-- Tab: Profit Calculator -->
+            <div class="tab-content" id="tab-profit">
+                <div class="profit-section glass-card">
+                    <h3>&#128176; Yield Profit Calculator</h3>
+                    <div class="profit-controls">
+                        <div class="control-group">
+                            <label>Farm Area (hectares)</label>
+                            <input type="number" id="areaInput" value="1" min="0.1" step="0.1" class="number-input">
+                        </div>
+                        <div class="control-group">
+                            <label>Price per ton (INR)</label>
+                            <input type="number" id="priceInput" placeholder="MSP (auto)" class="number-input">
+                        </div>
+                        <button class="btn-calc" onclick="calculateProfit()">Calculate Profit</button>
+                    </div>
+                    <div class="profit-results" id="profitResults"></div>
+                    <div class="chart-card">
+                        <h4>Future Price & Profit Projections</h4>
+                        <div class="chart-wrapper"><canvas id="profitChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ RIGHT: Insights ═══ -->
+        <aside class="panel insights-panel">
+            <!-- SHAP -->
+            <div class="glass-card">
+                <h3><span class="icon">&#128300;</span> Feature Importance (SHAP)</h3>
+                <div class="chart-wrapper shap-chart"><canvas id="shapChart"></canvas></div>
+            </div>
+
+            <!-- Model Metrics -->
+            <div class="glass-card metrics-card">
+                <h3>Model Performance</h3>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <span class="metric-label">Ensemble R&sup2;</span>
+                        <span class="metric-value green" id="metricR2">--</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">MAE</span>
+                        <span class="metric-value" id="metricMAE">--</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">RMSE</span>
+                        <span class="metric-value" id="metricRMSE">--</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">MAPE</span>
+                        <span class="metric-value" id="metricMAPE">--</span>
+                    </div>
+                </div>
+                <!-- Individual model comparison -->
+                <div class="model-compare" id="modelCompare"></div>
+            </div>
+
+            <!-- Crop Prices -->
+            <div class="glass-card">
+                <h3>&#128178; Current MSP Prices</h3>
+                <div class="price-list" id="priceList"></div>
+            </div>
+        </aside>
+
+    </main>
+
+    <footer class="app-footer">
+        <p>CropVision AI &mdash; Aligned with UN SDGs 2, 13, 15 &bull; Built with XGBoost + LightGBM + RF Stacking
+            Ensemble + SHAP</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

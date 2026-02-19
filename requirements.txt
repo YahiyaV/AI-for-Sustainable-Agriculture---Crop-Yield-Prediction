@@ -1,0 +1,14 @@
+torch
+torchvision
+scikit-learn
+xgboost
+lightgbm
+shap
+flask
+flask-cors
+pandas
+numpy
+matplotlib
+seaborn
+joblib
+optuna
